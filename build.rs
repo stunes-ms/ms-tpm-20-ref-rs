@@ -117,6 +117,7 @@ fn compile_ms_tpm_20_ref() -> Result<(), Box<dyn std::error::Error>> {
         .flag_if_supported("-Werror=pointer-arith")
 
         // disable debug / unused code
+        .define("NDEBUG", None) // Disable deterministic debug key generation in TPM 1.38.
         .define("CERTIFYX509_DEBUG", "NO")
         .define("SIMULATION", "NO")
 
